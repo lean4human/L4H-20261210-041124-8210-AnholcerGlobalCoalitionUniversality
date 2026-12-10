@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041124-8210-AnholcerGlobalCoalitionUniversality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every finite simple undirected graph $H$ of order at least two isomorphic to the global coalition graph $\\mathrm{GCG}(G,\\pi)$ of some finite simple undirected graph $G$ of order at least two and some global coalition partition $\\pi$ of $G$?",
+          "title": "Global coalition graph universality (Anholcer et al., Problem 58)",
+          "value": "The question asks how expressive the graph of global coalition partnerships can be. A realization must encode both the edges and the nonedges of the prescribed graph using one host and one partition."
+        },
+        "zh": {
+          "statement": "任意至少有两个顶点的有限简单无向图 $H$，是否都同构于某个至少有两个顶点的有限简单无向图 $G$ 与其某个全局联盟划分 $\\pi$ 所确定的全局联盟图 $\\mathrm{GCG}(G,\\pi)$？",
+          "title": "全局联盟图的普遍实现问题（Anholcer 等，第 58 题）",
+          "value": "此问考察全局联盟的伙伴关系能表示哪些图。一个实现须用同一宿主图和同一个划分同时刻画目标图的边与非边。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcin Anholcer",
+          "Nazli Besharati",
+          "Doost Ali Mojdeh",
+          "Mohammad Reza Samadzadeh"
+        ],
+        "locator": "arXiv:2509.15386v4, §7, Problem 58, printed and PDF p. 29. The graph conventions, Definitions 1–2, and the lower bound on order are in §1.1, printed and PDF pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Besharati, Mojdeh, and Samadzadeh posed the earlier version in arXiv:2509.15386v1, §6, Problem 4. TrureTuring contributors formally refuted the v4 assertion in GlobalCoalitionUniversality.result. Their two-vertex edgeless counterexample also meets the earlier version’s conventions.",
+        "revision": "e9355a7249c9cf60c28df70e40f6878f5c09d1d1",
+        "sha256": "30345ce2f84afe1196f87e726c82ebd59c66efd96d6a9a0fb45e94b5f2e5ee45"
+      },
+      "state": "preparing",
+      "target_digest": "d43ee038226bce8a1e514fb7de0db9a3b793b385594f82b049c26871b035b53d"
+    }
+  }
 }
