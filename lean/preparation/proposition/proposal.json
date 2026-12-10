@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite, simple, undirected, and of order at least two.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (V : Type) [Finite V], 2 ≤ Nat.card V → ∀ H : SimpleGraph V,\n    ∃ (W : Type) (_ : Finite W) (G : SimpleGraph W), 2 ≤ Nat.card W ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V(G)$ dominates $G$ if every vertex belongs to $S$ or has a neighbor in $S$.",
+      "id": "domination",
+      "lean_fragment": "def AnholcerGlobalCoalition.Dominates {V : Type u}\n    (G : SimpleGraph V) (A : Set V) : Prop :=\n  ∀ v, v ∈ A ∨ ∃ w ∈ A, G.Adj v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is globally dominating if it dominates both $G$ and its loopless complement $\\overline G$ on the same vertex set.",
+      "id": "global-domination",
+      "lean_fragment": "def AnholcerGlobalCoalition.GloballyDominating {V : Type u}\n    (G : SimpleGraph V) (A : Set V) : Prop :=\n  AnholcerGlobalCoalition.Dominates G A ∧ AnholcerGlobalCoalition.Dominates Gᶜ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two disjoint sets $A,B\\subseteq V(G)$ form a global coalition if neither is globally dominating and $A\\cup B$ is globally dominating.",
+      "id": "global-coalition",
+      "lean_fragment": "def AnholcerGlobalCoalition.GlobalCoalition {V : Type u}\n    (G : SimpleGraph V) (A B : Set V) : Prop :=\n  Disjoint A B ∧\n    ¬ AnholcerGlobalCoalition.GloballyDominating G A ∧\n    ¬ AnholcerGlobalCoalition.GloballyDominating G B ∧\n    AnholcerGlobalCoalition.GloballyDominating G (A ∪ B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A global coalition partition $\\pi$ is a partition of $V(G)$ into nonempty blocks in which each block forms a global coalition with some distinct block of $\\pi$. Any such partition is eligible, regardless of its number of blocks.",
+      "id": "eligible-partition",
+      "lean_fragment": "structure AnholcerGlobalCoalition.GCPartition {V : Type u} (G : SimpleGraph V) where\n  blocks : Set (Set V)\n  isPartition : Setoid.IsPartition blocks\n  partners : ∀ A ∈ blocks, ∃ B ∈ blocks, B ≠ A ∧\n    AnholcerGlobalCoalition.GlobalCoalition G A B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The global coalition graph $\\mathrm{GCG}(G,\\pi)$ has the actual blocks of $\\pi$ as vertices. Two blocks are adjacent exactly when they form a global coalition in $G$.",
+      "id": "coalition-graph",
+      "lean_fragment": "def AnholcerGlobalCoalition.graph {V : Type u}\n    (G : SimpleGraph V) (π : AnholcerGlobalCoalition.GCPartition G) :\n    SimpleGraph {A : Set V // A ∈ π.blocks} where\n  Adj A B := AnholcerGlobalCoalition.GlobalCoalition G A.val B.val\n  symm := ⟨by\n    intro A B h\n    exact ⟨h.1.symm, h.2.2.1, h.2.1, by\n      simpa only [Set.union_comm] using h.2.2.2⟩⟩\n  loopless := ⟨by\n    intro A h\n    exact h.2.1 (by simpa only [Set.union_self] using h.2.2.2)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every finite simple undirected graph $H$ of order at least two isomorphic to the global coalition graph $\\mathrm{GCG}(G,\\pi)$ of some finite simple undirected graph $G$ of order at least two and some global coalition partition $\\pi$ of $G$?",
+      "id": "universality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Finite V], 2 ≤ Nat.card V → ∀ H : SimpleGraph V,\n    ∃ (W : Type) (_ : Finite W) (G : SimpleGraph W), 2 ≤ Nat.card W ∧\n      ∃ π : AnholcerGlobalCoalition.GCPartition G,\n        Nonempty (AnholcerGlobalCoalition.graph G π ≃g H)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e9355a7249c9cf60c28df70e40f6878f5c09d1d1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the positive universal assertion. It defines global domination, global coalitions, actual gc-partitions and their graphs, and expresses realization by a graph isomorphism.",
+      "credit": "Marcin Anholcer, Nazli Besharati, Doost Ali Mojdeh and Mohammad Reza Samadzadeh posed Problem 58 in arXiv:2509.15386v4. The fixed archive records the earlier v1 Problem 4 by Besharati, Mojdeh and Samadzadeh. TrureTuring contributors provided the cited formal refutation.",
+      "motivation": "The authors ask which graphs can arise from coalition partnerships between blocks of a host graph. Realizing a prescribed graph requires one host and one partition to reproduce its entire adjacency relation.",
+      "statement": "Is every finite simple undirected graph $H$ of order at least two isomorphic to the global coalition graph $\\mathrm{GCG}(G,\\pi)$ of some finite simple undirected graph $G$ of order at least two and some global coalition partition $\\pi$ of $G$?",
+      "title": "Global coalition graph universality (Anholcer et al., Problem 58)"
+    },
+    "zh": {
+      "contribution": "Lean 固定原问的肯定命题，依次定义全局支配、全局联盟、由实际顶点子集组成的全局联盟划分及其联盟图，并以图同构表达实现。",
+      "credit": "第 58 题见 Marcin Anholcer、Nazli Besharati、Doost Ali Mojdeh 和 Mohammad Reza Samadzadeh 的 arXiv:2509.15386v4。固定档案记录了 Besharati、Mojdeh 和 Samadzadeh 的 v1 第 4 题。引用的形式化否证由 TrureTuring 贡献者提供。",
+      "motivation": "作者问哪些图能由宿主图各划分块的全局联盟关系实现。实现给定图需要用同一个宿主图及其一个划分同时刻画目标图的所有边与非边。",
+      "statement": "任意至少有两个顶点的有限简单无向图 $H$，是否都同构于某个至少有两个顶点的有限简单无向图 $G$ 与其某个全局联盟划分 $\\pi$ 所确定的全局联盟图 $\\mathrm{GCG}(G,\\pi)$？",
+      "title": "全局联盟图的普遍实现问题（Anholcer 等，第 58 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041124-8210-AnholcerGlobalCoalitionUniversality",
+  "review_scope": {
+    "boundary_cases": "The order floor allows two-vertex targets, including the edgeless graph. The partner rule excludes a one-block partition and gives every coalition-graph vertex a distinct adjacent vertex.",
+    "correspondence": {
+      "conclusion": "For every eligible target graph H there exist an eligible host G and a gc-partition π of G with a native graph isomorphism from its coalition graph to H.",
+      "correspondence": "The block subtype realizes the paper’s bijective correspondence with partition elements. Its adjacency is the full coalition relation, and the graph isomorphism records that relation exactly in the prescribed graph.",
+      "definitions": "Domination means covering the vertex set by the closed neighborhood of a set. Global domination uses the same subset in the host and its complement. Definitions 1 and 2 specify the coalition relation and the partner rule for each partition block.",
+      "hypotheses": "Both graphs are finite, simple, undirected and of order at least two. The host partition covers its vertices with nonempty disjoint blocks and gives each block a distinct coalition partner in the partition.",
+      "reviewer": "site-review-z6QqMmXu9AQjIXN6j0MIb3y6u5PISLaSbJW5qsnKrrg",
+      "scope": "The target fixes the positive reading of the v4 question for all finite graphs in the stated order range and all eligible host partitions. The source-registered isolate-free variant is a separate question.",
+      "source_statement": "Problem 58 in §7 on page 29 asks whether every graph is realizable as a global coalition graph. Section 1.1 on pages 2–3 fixes the graph and partition conventions."
+    },
+    "dependencies": "The target imports Mathlib and uses SimpleGraph, its loopless complement and native isomorphisms, Setoid.IsPartition and Nat.card. The separate proof citation pins the TrureTuring result.",
+    "domains": "The two finite vertex types may differ and range over all finite graphs up to relabeling. Actual vertex subsets form the partition. Vertices of the coalition graph are precisely the subtype of its blocks.",
+    "nonvacuity": "A host with two vertices admits the partition into its two singleton blocks, whose union is the entire vertex set. This partition realizes the single-edge graph on two vertices.",
+    "preparer": "site-publication-e9355a7249c9cf60c28df70e40f6878f5c09d1d1",
+    "reviewer": "site-review-z6QqMmXu9AQjIXN6j0MIb3y6u5PISLaSbJW5qsnKrrg",
+    "source_sha256": "30345ce2f84afe1196f87e726c82ebd59c66efd96d6a9a0fb45e94b5f2e5ee45",
+    "target_digest": "d43ee038226bce8a1e514fb7de0db9a3b793b385594f82b049c26871b035b53d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Nazli Besharati",
+      "Doost Ali Mojdeh",
+      "Mohammad Reza Samadzadeh"
+    ],
+    "locator": "arXiv:2509.15386v4, §7, Problem 58, printed and PDF p. 29. The graph conventions, Definitions 1–2, and the lower bound on order are in §1.1, printed and PDF pp. 2–3.",
+    "path": "README.md",
+    "prior_credit": "Besharati, Mojdeh, and Samadzadeh posed the earlier version in arXiv:2509.15386v1, §6, Problem 4. TrureTuring contributors formally refuted the v4 assertion in GlobalCoalitionUniversality.result. Their two-vertex edgeless counterexample also meets the earlier version’s conventions.",
+    "revision": "e9355a7249c9cf60c28df70e40f6878f5c09d1d1",
+    "sha256": "30345ce2f84afe1196f87e726c82ebd59c66efd96d6a9a0fb45e94b5f2e5ee45"
+  },
+  "source_digest": "30345ce2f84afe1196f87e726c82ebd59c66efd96d6a9a0fb45e94b5f2e5ee45",
+  "sources": {
+    "README.md": {
+      "sha256": "30345ce2f84afe1196f87e726c82ebd59c66efd96d6a9a0fb45e94b5f2e5ee45"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\n/-- For each vertex, a dominating set contains that vertex or a neighbor. -/\ndef AnholcerGlobalCoalition.Dominates {V : Type u}\n    (G : SimpleGraph V) (A : Set V) : Prop :=\n  ∀ v, v ∈ A ∨ ∃ w ∈ A, G.Adj v w\n\n/-- Global domination uses the graph and its loopless complement. -/\ndef AnholcerGlobalCoalition.GloballyDominating {V : Type u}\n    (G : SimpleGraph V) (A : Set V) : Prop :=\n  AnholcerGlobalCoalition.Dominates G A ∧ AnholcerGlobalCoalition.Dominates Gᶜ A\n\ndef AnholcerGlobalCoalition.GlobalCoalition {V : Type u}\n    (G : SimpleGraph V) (A B : Set V) : Prop :=\n  Disjoint A B ∧\n    ¬ AnholcerGlobalCoalition.GloballyDominating G A ∧\n    ¬ AnholcerGlobalCoalition.GloballyDominating G B ∧\n    AnholcerGlobalCoalition.GloballyDominating G (A ∪ B)\n\n/-- Every block of the partition has a distinct partner in that partition. -/\nstructure AnholcerGlobalCoalition.GCPartition {V : Type u} (G : SimpleGraph V) where\n  blocks : Set (Set V)\n  isPartition : Setoid.IsPartition blocks\n  partners : ∀ A ∈ blocks, ∃ B ∈ blocks, B ≠ A ∧\n    AnholcerGlobalCoalition.GlobalCoalition G A B\n\n/-- The vertices are the actual blocks and the edges are all global coalitions. -/\ndef AnholcerGlobalCoalition.graph {V : Type u}\n    (G : SimpleGraph V) (π : AnholcerGlobalCoalition.GCPartition G) :\n    SimpleGraph {A : Set V // A ∈ π.blocks} where\n  Adj A B := AnholcerGlobalCoalition.GlobalCoalition G A.val B.val\n  symm := ⟨by\n    intro A B h\n    exact ⟨h.1.symm, h.2.2.1, h.2.1, by\n      simpa only [Set.union_comm] using h.2.2.2⟩⟩\n  loopless := ⟨by\n    intro A h\n    exact h.2.1 (by simpa only [Set.union_self] using h.2.2.2)⟩\n\n/-- The positive universality assertion in arXiv:2509.15386v4, Problem 58. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Finite V], 2 ≤ Nat.card V → ∀ H : SimpleGraph V,\n    ∃ (W : Type) (_ : Finite W) (G : SimpleGraph W), 2 ≤ Nat.card W ∧\n      ∃ π : AnholcerGlobalCoalition.GCPartition G,\n        Nonempty (AnholcerGlobalCoalition.graph G π ≃g H)\n",
+    "state": "preparing",
+    "target_digest": "d43ee038226bce8a1e514fb7de0db9a3b793b385594f82b049c26871b035b53d"
+  },
+  "target_id": "proposition"
+}

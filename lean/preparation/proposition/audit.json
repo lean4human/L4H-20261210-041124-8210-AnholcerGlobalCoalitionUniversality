@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order threshold includes two vertices and excludes empty and one-vertex graphs. Graphs with isolated vertices are included.",
+      "clause": "graph-domain",
+      "conclusion": "The resulting graph domains include every finite simple undirected target and host of the requisite order, up to isomorphism.",
+      "definitions": "SimpleGraph supplies symmetric, irreflexive adjacency, and Nat.card on a finite type measures the number of vertices.",
+      "dependencies": "The graph conventions use Mathlib SimpleGraph, Finite and Nat.card, with the interpretations given in paper §1.1.",
+      "hypotheses": "The order premise on V and the order conjunct on W each require at least two vertices, following the convention after Definition 2.",
+      "nonvacuity": "A two-element type with either of its simple graphs supplies legal inputs to the target quantifier.",
+      "quantifiers": "The target has universally quantified finite vertex type V, and the host has an existentially quantified finite vertex type W.",
+      "scope_and_credit": "The order convention comes from arXiv:2509.15386v4. The fixed archive records the broader graph-order convention of the v1 alias.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Membership suffices for vertices of A, including isolated vertices in A. An isolated vertex outside A has no eligible witness.",
+      "clause": "domination",
+      "conclusion": "Requiring the clause at every vertex expresses the equality of the closed neighborhood of A with the full vertex set.",
+      "definitions": "The membership-or-neighbor clause expands membership in the union of the closed neighborhoods of the members of A.",
+      "dependencies": "The defining expression uses Set membership, existential quantification and the adjacency of a Mathlib SimpleGraph.",
+      "hypotheses": "A : Set V consists of vertices of G by its type. The predicate is evaluated using the simple graph G on V.",
+      "nonvacuity": "The full vertex set satisfies the membership disjunct at every vertex, so the predicate has legal instances.",
+      "quantifiers": "For every vertex v, the definition asks for membership in A or a witness w in A adjacent to v.",
+      "scope_and_credit": "The closed-neighborhood definition is in §1.1 on page 2. Dominates expands that definition for this formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a graph of order at least two the paper rules out globally dominating singletons, since one pair cannot be adjacent in both graphs.",
+      "clause": "global-domination",
+      "conclusion": "A is globally dominating precisely when it dominates the host and the host complement.",
+      "definitions": "GloballyDominating conjoins Dominates G A and Dominates Gᶜ A, using the loopless complement on the same vertex type.",
+      "dependencies": "This clause uses the preceding Dominates predicate and Mathlib graph complement. The paper defines complement using edges of K_n.",
+      "hypotheses": "Both domination tests concern a single actual subset of the common vertex set, with adjacency evaluated in the indicated graph.",
+      "nonvacuity": "The full vertex set simultaneously dominates the host and the complement via the membership disjunct.",
+      "quantifiers": "The same subset must satisfy the universal domination test in each graph, with separate neighbor witnesses where needed.",
+      "scope_and_credit": "Page 3 credits earlier work by Sampathkumar and by Brigham and Dutton for the concept. Section 1.1 supplies its use here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one set is empty, its union with the other is the other set and the individual failure contradicts global domination of the union.",
+      "clause": "global-coalition",
+      "conclusion": "The relation holds precisely when all those conditions hold and the combined set globally dominates the host.",
+      "definitions": "GlobalCoalition joins Disjoint A B, both individual failures and global domination of the set union into a single conjunction.",
+      "dependencies": "The relation uses the preceding global-domination predicate, Set disjointness, and ordinary set union.",
+      "hypotheses": "The two sets must be disjoint and each must fail global domination. The sets are actual subsets of the one host vertex type.",
+      "nonvacuity": "In a host of order two the union of its two distinct singleton sets is the full set. The paper’s singleton observation gives both individual failures.",
+      "quantifiers": "The relation takes two arbitrary sets of vertices of the same host. Each set has its own negated global domination condition.",
+      "scope_and_credit": "Definition 1 in the authors’ v4 defines this global coalition relation on subsets of the host.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-block partition cannot supply a distinct partner, and a singleton block is allowed when it has an eligible partner.",
+      "clause": "eligible-partition",
+      "conclusion": "The structure represents an arbitrary gc-partition eligible in Problem 58. The partner relation also entails that each block fails global domination.",
+      "definitions": "Setoid.IsPartition expresses a cover by nonempty pairwise disjoint sets, and partners adds a distinct global-coalition partner for each member.",
+      "dependencies": "The Lean fields use Setoid.IsPartition and the same GlobalCoalition predicate used for graph adjacency.",
+      "hypotheses": "The blocks partition the host vertex set. Each partner witness also belongs to the partition, and every block satisfies the partner condition.",
+      "nonvacuity": "The two singleton blocks on a host of order two form a partition with the distinct partner required by this structure.",
+      "quantifiers": "For every actual member A of blocks, there exists a member B of those same blocks with B ≠ A and the required relation.",
+      "scope_and_credit": "Definition 2 gives gc-partitions, and Problem 58 ranges over any gc-partition. Maximum cardinality defines the separate parameter GC(G).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Symmetry follows from swapping the two sets and commuting union. The individual failure and union condition exclude a loop.",
+      "clause": "coalition-graph",
+      "conclusion": "The adjacency field realizes the stated equivalence between an edge and an actual global coalition, so all edges and nonedges are fixed.",
+      "definitions": "The subtype of sets belonging to π.blocks supplies the vertices. Adj is the full GlobalCoalition relation on the corresponding sets.",
+      "dependencies": "This graph uses the actual block subtype, the prior global-coalition predicate, Set.union_comm and Set.union_self.",
+      "hypotheses": "The partition belongs to the chosen host, and both sets passed to Adj are members of that partition.",
+      "nonvacuity": "The distinct partner supplied by every block yields an edge at each vertex. The valid two-block partition yields a graph with an edge.",
+      "quantifiers": "For any eligible host and partition, the graph has one vertex for each actual block and its adjacency applies to every pair of block vertices.",
+      "scope_and_credit": "Problem 58 introduces the global coalition graph of a host and a chosen gc-partition on page 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target quantifier includes the edgeless graph on two vertices, the legal case used by the fixed upstream refutation.",
+      "clause": "universality",
+      "conclusion": "An affirmative answer supplies a single host, a single gc-partition and an isomorphism preserving both adjacency and nonadjacency.",
+      "definitions": "Nonempty of the native graph-isomorphism type asserts an isomorphism between the actual coalition graph and H.",
+      "dependencies": "This clause uses the preceding graph construction and the native Mathlib SimpleGraph.Iso relation expressed by ≃g.",
+      "hypotheses": "Finite target and host vertex types satisfy the page 3 order convention. The existential structure carries an eligible partition of the host.",
+      "nonvacuity": "The universal domain has legal graphs of order two. Host and partition witnesses exist for some targets, including the single edge on two vertices.",
+      "quantifiers": "The positive answer quantifies over every eligible H, then asks for an eligible host and a partition chosen with H in scope.",
+      "scope_and_credit": "The four v4 authors posed Problem 58. The archive records the v1 alias and credits TrureTuring separately for the fixed negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "25340fc926578f3a5acf25ec12745e321e7fea9eb4e2480a8fc92629fc22bc97",
+  "repository": "lean4human/L4H-20261210-041124-8210-AnholcerGlobalCoalitionUniversality",
+  "reviewer_operation": "site-review-z6QqMmXu9AQjIXN6j0MIb3y6u5PISLaSbJW5qsnKrrg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses independently cover the conventions on pages 2–3, both domination tests, Definition 1, the actual partition and distinct-partner obligation in Definition 2, and the vertex, edge and realization requirements of Problem 58 on page 29. The source ranges over every eligible target, so the target includes isolated vertices and preserves arbitrary hosts and arbitrary eligible partitions. The Lean assertion fixes the affirmative answer, with the separately credited TrureTuring result addressing its negation.",
+  "source_digest": "30345ce2f84afe1196f87e726c82ebd59c66efd96d6a9a0fb45e94b5f2e5ee45",
+  "target_id": "proposition"
+}
