@@ -24,6 +24,30 @@
           "value": "此问考察全局联盟的伙伴关系能表示哪些图。一个实现须用同一宿主图和同一个划分同时刻画目标图的边与非边。"
         }
       },
+      "review": {
+        "boundary_cases": "The order floor allows two-vertex targets, including the edgeless graph. The partner rule excludes a one-block partition and gives every coalition-graph vertex a distinct adjacent vertex.",
+        "correspondence": {
+          "conclusion": "For every eligible target graph H there exist an eligible host G and a gc-partition π of G with a native graph isomorphism from its coalition graph to H.",
+          "correspondence": "The block subtype realizes the paper’s bijective correspondence with partition elements. Its adjacency is the full coalition relation, and the graph isomorphism records that relation exactly in the prescribed graph.",
+          "definitions": "Domination means covering the vertex set by the closed neighborhood of a set. Global domination uses the same subset in the host and its complement. Definitions 1 and 2 specify the coalition relation and the partner rule for each partition block.",
+          "hypotheses": "Both graphs are finite, simple, undirected and of order at least two. The host partition covers its vertices with nonempty disjoint blocks and gives each block a distinct coalition partner in the partition.",
+          "reviewer": "site-review-z6QqMmXu9AQjIXN6j0MIb3y6u5PISLaSbJW5qsnKrrg",
+          "scope": "The target fixes the positive reading of the v4 question for all finite graphs in the stated order range and all eligible host partitions. The source-registered isolate-free variant is a separate question.",
+          "source_statement": "Problem 58 in §7 on page 29 asks whether every graph is realizable as a global coalition graph. Section 1.1 on pages 2–3 fixes the graph and partition conventions."
+        },
+        "dependencies": "The target imports Mathlib and uses SimpleGraph, its loopless complement and native isomorphisms, Setoid.IsPartition and Nat.card. The separate proof citation pins the TrureTuring result.",
+        "domains": "The two finite vertex types may differ and range over all finite graphs up to relabeling. Actual vertex subsets form the partition. Vertices of the coalition graph are precisely the subtype of its blocks.",
+        "evidence": {
+          "audit_sha256": "51381658d529228fd39b123860f5bde68743acb9ff4cc06c31330be0d64a0dbe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "25340fc926578f3a5acf25ec12745e321e7fea9eb4e2480a8fc92629fc22bc97"
+        },
+        "nonvacuity": "A host with two vertices admits the partition into its two singleton blocks, whose union is the entire vertex set. This partition realizes the single-edge graph on two vertices.",
+        "preparer": "site-publication-e9355a7249c9cf60c28df70e40f6878f5c09d1d1",
+        "reviewer": "site-review-z6QqMmXu9AQjIXN6j0MIb3y6u5PISLaSbJW5qsnKrrg",
+        "source_sha256": "30345ce2f84afe1196f87e726c82ebd59c66efd96d6a9a0fb45e94b5f2e5ee45",
+        "target_digest": "d43ee038226bce8a1e514fb7de0db9a3b793b385594f82b049c26871b035b53d"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -37,7 +61,7 @@
         "revision": "e9355a7249c9cf60c28df70e40f6878f5c09d1d1",
         "sha256": "30345ce2f84afe1196f87e726c82ebd59c66efd96d6a9a0fb45e94b5f2e5ee45"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d43ee038226bce8a1e514fb7de0db9a3b793b385594f82b049c26871b035b53d"
     }
   }
